@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Soni Travels Dehradun | North, South &amp; All India Tour Packages</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --ink: #122033;
+      --muted: #52647a;
+      --accent: #0f766e;
+      --accent-dark: #115e59;
+      --border: #dce4ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #0f766e);
+      color: #fff;
+      padding: 2.5rem 1.25rem;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    .top { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
+    .brand { font-size: 1.5rem; font-weight: 700; }
+    .domain { opacity: 0.9; font-size: 0.95rem; }
+    .hero { margin-top: 1.5rem; }
+    .hero h1 { font-size: clamp(1.75rem, 4vw, 2.6rem); line-height: 1.2; }
+    .hero p { margin-top: 0.75rem; max-width: 680px; color: #e2e8f0; }
+    .btn {
+      display: inline-block;
+      margin-top: 1.25rem;
+      background: #22c55e;
+      color: #052e16;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+    }
+    section { padding: 2.5rem 1.25rem; }
+    h2 { font-size: 1.5rem; margin-bottom: 1rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.25rem; }
+    .filters button {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .filters button.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+    .tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      letter-spacing: 0.04em;
+    }
+    .card h3 { font-size: 1.15rem; margin-top: 0.25rem; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .book {
+      text-align: center;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 0.6rem 0.9rem;
+      border-radius: 0.5rem;
+      font-weight: 600;
+    }
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top">
+        <div class="brand">Soni Travels Dehradun</div>
+        <div class="domain">sonitravelsdehradun.in</div>
+      </div>
+      <div class="hero">
+        <h1>North India, South India &amp; All India Tour Packages</h1>
+        <p>Reliable road trips, family vacations, and pilgrimage tours starting from Dehradun with instant WhatsApp booking.</p>
+        <a id="heroWa" class="btn" href="#" target="_blank" rel="noopener">Book on WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section>
+      <h2>Tour Packages</h2>
+      <div class="filters" role="tablist" aria-label="Package categories">
+        <button class="active" data-filter="all">All</button>
+        <button data-filter="north">North India</button>
+        <button data-filter="south">South India</button>
+        <button data-filter="all-india">All India</button>
+      </div>
+      <div id="packageGrid" class="grid"></div>
+    </section>
+
+    <section>
+      <div class="info-box">
+        <h2>About &amp; Founder</h2>
+        <p><strong>Founder:</strong> Ramesh Das</p>
+        <p style="margin-top:0.4rem;color:var(--muted);">
+          Custom itineraries, group vehicles, and video tour previews available on request.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Soni Travels Dehradun · sonitravelsdehradun.in
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "917906021482";
+
+    const packages = [
+      {
+        title: "Char Dham & Uttarakhand Circuit",
+        region: "north",
+        label: "North India",
+        desc: "Dehradun, Rishikesh, Haridwar, Yamunotri, Gangotri, Kedarnath & Badrinath."
+      },
+      {
+        title: "Himachal & Golden Triangle",
+        region: "north",
+        label: "North India",
+        desc: "Shimla, Manali, Delhi, Agra & Jaipur with comfortable cab options."
+      },
+      {
+        title: "Kerala Backwaters & Hills",
+        region: "south",
+        label: "South India",
+        desc: "Kochi, Munnar, Thekkady & Alleppey houseboat experience."
+      },
+      {
+        title: "Temple Trail of South India",
+        region: "south",
+        label: "South India",
+        desc: "Tirupati, Madurai, Rameshwaram & Kanyakumari darshan package."
+      },
+      {
+        title: "Grand All India Yatra",
+        region: "all-india",
+        label: "All India",
+        desc: "Multi-state customized tour covering North, West, East & South highlights."
+      }
+    ];
+
+    const grid = document.getElementById("packageGrid");
+    const buttons = document.querySelectorAll(".filters button");
+
+    function waLink(text) {
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    }
+
+    document.getElementById("heroWa").href = waLink(
+      "Namaste Soni Travels Dehradun, mujhe tour package ki jankari chahiye."
+    );
+
+    function render(filter) {
+      const list = filter === "all" ? packages : packages.filter((p) => p.region === filter);
+      grid.innerHTML = list
+        .map(
+          (p) => `
+          <article class="card">
+            <div>
+              <div class="tag">${p.label}</div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+            </div>
+            <a class="book" target="_blank" rel="noopener" href="${waLink(
+              `Namaste Soni Travels, ${p.title} package ke details aur price bhejein.`
+            )}">Enquire on WhatsApp</a>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.dataset.filter);
+      });
+    });
+
+    render("all");
+  </script>
+</body>
+</html>
